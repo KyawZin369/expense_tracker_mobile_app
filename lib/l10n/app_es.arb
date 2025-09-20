@@ -1,0 +1,21 @@
+{
+  "@@locale": "es",
+  "appTitle": "Rastreador de Ingresos y Gastos",
+  "income": "Ingreso",
+  "expense": "Gasto",
+  "amount": "Cantidad",
+  "description": "Descripción",
+  "category": "Categoría",
+  "date": "Fecha",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "delete": "Eliminar",
+  "edit": "Editar",
+  "totalIncome": "Ingreso Total",
+  "totalExpense": "Gasto Total",
+  "balance": "Balance",
+  "addTransaction": "Agregar Transacción",
+  "transactions": "Transacciones",
+  "dashboard": "Panel",
+  "settings": "Configuración"
+} 

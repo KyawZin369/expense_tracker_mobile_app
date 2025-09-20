@@ -1,0 +1,159 @@
+# Flutter/Dart/Pub related
+.dart_tool/
+.packages
+.pub-cache/
+pubspec.lock
+build/
+flutter_*.log
+
+# Android related
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+**/android/gradle.properties
+**/android/local.properties
+**/android/key.properties
+**/android/app/google-services.json
+*.jks
+*.keystore
+
+# iOS related
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/*sync/
+**/ios/**/.sconsign.dblite
+**/ios/**/DerivedData/
+**/ios/**/Icon?
+**/ios/**/Pods/
+**/ios/**/.symlinks/
+**/ios/**/Flutter/App.framework
+**/ios/**/Flutter/Flutter.framework
+**/ios/**/Flutter/Generated.xcconfig
+**/ios/**/.flutter-plugins-dependencies
+**/ios/**/ServiceDefinitions.json
+**/ios/**/Runner/GeneratedPluginRegistrant.*
+
+# macOS
+**/macos/Flutter/ephemeral/
+**/macos/Flutter/Flutter-Debug.xcconfig
+**/macos/Flutter/Flutter-Release.xcconfig
+**/macos/Flutter/Generated.xcconfig
+**/macos/Flutter/App.framework
+**/macos/Flutter/Flutter.framework
+**/macos/**/*.mode1v3
+**/macos/**/*.mode2v3
+**/macos/**/*.moved-aside
+**/macos/**/*.pbxuser
+**/macos/**/*.perspectivev3
+**/macos/**/*sync/
+**/macos/**/.sconsign.dblite
+**/macos/**/DerivedData/
+**/macos/**/.symlinks/
+**/macos/**/Pods/
+
+# Windows
+**/windows/flutter/ephemeral/
+**/windows/flutter/Flutter-Debug.xcconfig
+**/windows/flutter/Flutter-Release.xcconfig
+**/windows/flutter/Generated.xcconfig
+**/windows/**/*.exe
+**/windows/**/*.exe~
+**/windows/**/*.dll
+**/windows/**/*.so
+**/windows/**/*.pdb
+**/windows/**/GeneratedPluginRegistrant.*
+
+# Linux
+**/linux/flutter/ephemeral/
+**/linux/**/*.so
+**/linux/**/GeneratedPluginRegistrant.*
+
+# Web
+**/web/index.html
+**/web/icons/
+**/web/favicon.png
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Firebase
+google-services.json
+GoogleService-Info.plist
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Coverage
+coverage/
+*.lcov
+
+# Test results
+test-results/
+flutter_test_results.json
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# VS Code
+.history/
+.vscode/settings.json
+.vscode/launch.json
+
+# Android Studio
+.gradle/
+captures/
+*.jks
+*.keystore
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+Session.vim
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# Project specific
+# Add any project-specific files you want to ignore
