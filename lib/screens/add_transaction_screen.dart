@@ -4,7 +4,6 @@ import '../models/transaction.dart';
 // import '../providers/transaction_provider.dart';
 import '../core/constants/app_constants.dart';
 import '../components/custom_app_bar.dart';
-import '../api/get/get_category.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key});
@@ -34,26 +33,11 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
   @override
   void initState() {
     super.initState();
-
-    GetCategoryApi()
-        .getAllCategories("income")
-        .then(
-          (value) => setState(() {
-            _customIncomeCategories = value
-                .map((e) => e['name'] as String)
-                .toList();
-          }),
-        );
-
-    GetCategoryApi()
-        .getAllCategories("expense")
-        .then(
-          (value) => setState(() {
-            _customExpenseCategories = value
-                .map((e) => e['name'] as String)
-                .toList();
-          }),
-        );
+    // TODO: Load categories from new API structure
+    // For now, use default categories
+    _customIncomeCategories = ['Salary', 'Freelance', 'Investment', 'Other'];
+    _customExpenseCategories = ['Food', 'Transport', 'Shopping', 'Bills', 'Other'];
+    _selectedCategory = _customExpenseCategories.first;
   }
 
   @override
@@ -191,16 +175,16 @@ class _AddTransactionScreenState extends State<AddTransactionScreen> {
 
   void _saveTransaction() async {
     if (_formKey.currentState!.validate()) {
-      final amount = double.parse(_amountController.text);
-      final description = _descriptionController.text;
-
-      final transaction = Transaction(
-        amount: amount,
-        description: description,
-        category: _selectedCategory,
-        date: _selectedDate,
-        type: _selectedType,
-      );
+      // TODO: Save transaction using new API structure
+      // final amount = double.parse(_amountController.text);
+      // final description = _descriptionController.text;
+      // final transaction = Transaction(
+      //   amount: amount,
+      //   description: description,
+      //   category: _selectedCategory,
+      //   date: _selectedDate,
+      //   type: _selectedType,
+      // );
 
       // Temporary: Show success message without actually saving
       if (mounted) {

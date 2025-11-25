@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:graphql_flutter/graphql_flutter.dart';
 // import 'package:flutter_localizations/flutter_localizations.dart';
 // import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -11,13 +12,17 @@ import 'services/http_service.dart';
 import 'services/api_service.dart';
 import 'services/cache_service.dart';
 import 'services/token_service.dart';
+import 'graphql/client/graphql_client.dart';
 import 'core/theme/app_theme.dart';
-import 'core/constants/app_constants.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/login_screen.dart';
 import 'navigation/main_navigation_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Hive for GraphQL cache
+  await initHiveForFlutter();
 
   // Initialize services for production
   final storageService = StorageService();
@@ -38,11 +43,12 @@ void main() async {
   // Initialize HTTP service with production-optimized settings
   await httpService.init();
 
-  // Initialize token service and set development token if needed
+  // Initialize token service
   await tokenService.init();
-  if (!tokenService.isAuthenticated) {
-    await tokenService.setDevelopmentToken();
-  }
+
+  // Initialize GraphQL client with base URL from AppConstants
+  final graphQLClientConfig = GraphQLClientConfig();
+  graphQLClientConfig.init();
 
   // Initialize API service with stored authentication
   await apiService.init();
@@ -55,23 +61,34 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
-        ChangeNotifierProvider(create: (_) => AppSettingsProvider()),
-        ChangeNotifierProvider(create: (_) => TransactionProvider()),
-      ],
-      child: Consumer2<AppSettingsProvider, AuthProvider>(
-        builder: (context, appSettings, authProvider, child) {
-          // Initialize app settings on first build
-          if (!appSettings.isInitialized) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              appSettings.initialize();
-              authProvider.init();
-            });
-          }
+    // Get GraphQL client configuration
+    final graphQLClientConfig = GraphQLClientConfig();
 
-          return MaterialApp(
+    return GraphQLProvider(
+      client: graphQLClientConfig.clientNotifier,
+      child: MultiProvider(
+        providers: [
+          ChangeNotifierProvider(
+            create: (_) {
+              final authProvider = AuthProvider();
+              // Initialize immediately since TokenService is already initialized in main()
+              authProvider.init();
+              return authProvider;
+            },
+          ),
+          ChangeNotifierProvider(create: (_) => AppSettingsProvider()),
+          ChangeNotifierProvider(create: (_) => TransactionProvider()),
+        ],
+        child: Consumer2<AppSettingsProvider, AuthProvider>(
+          builder: (context, appSettings, authProvider, child) {
+            // Initialize app settings on first build
+            if (!appSettings.isInitialized) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                appSettings.initialize();
+              });
+            }
+
+            return MaterialApp(
             title: 'Income & Expense Tracker',
             debugShowCheckedModeBanner: false,
 
@@ -93,13 +110,21 @@ class MyApp extends StatelessWidget {
             //   Locale('es'), // Spanish
             // ],
 
-            // Navigation
-            home: const MainNavigationScreen(),
+            // Navigation - conditionally show login or main screen
+            home: authProvider.isAuthenticated
+                ? const MainNavigationScreen()
+                : const LoginScreen(),
 
-            // Route configuration
-            routes: {'/dashboard': (context) => const DashboardScreen()},
+            // Route configuration - protected routes
+            routes: {
+              '/dashboard': (context) => authProvider.isAuthenticated
+                  ? const DashboardScreen()
+                  : const LoginScreen(),
+              '/login': (context) => const LoginScreen(),
+            },
           );
-        },
+          },
+        ),
       ),
     );
   }

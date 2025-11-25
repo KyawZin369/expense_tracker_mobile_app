@@ -7,6 +7,9 @@ class AppConstants {
 
   // API Endpoints - UPDATE THIS WITH YOUR ACTUAL BACKEND URL
   static const String baseUrl = 'http://localhost:3000/api';
+  
+  // GraphQL Endpoint
+  static const String graphqlUrl = 'http://localhost:3000/graphql';
 
   // HTTP Configuration
   static const Duration defaultTimeout = Duration(seconds: 30);

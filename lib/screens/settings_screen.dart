@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:income_expense_app/api/get/get_category.dart';
 import 'package:income_expense_app/components/custom_app_bar.dart';
 import 'package:income_expense_app/components/custom_dropdown.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_settings_provider.dart';
+import '../providers/auth_provider.dart';
 import '../core/constants/app_constants.dart';
 import '../models/transaction.dart';
 import '../components/category_creation_card.dart';
 import '../components/form_input.dart';
-import '../api/post/post_category.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -25,41 +24,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void initState() {
     super.initState();
-    GetCategoryApi().getAllCategories("income").then((value) {
-      setState(() {
-        _customIncomeCategories = value
-            .map((e) => e["name"] as String)
-            .toList();
-      });
-    });
-    GetCategoryApi().getAllCategories("expense").then((value) {
-      setState(() {
-        _customExpenseCategories = value
-            .map((e) => e["name"] as String)
-            .toList();
-      });
-    });
+    // TODO: Load categories from new API structure
   }
 
   void _addCategory(String category, TransactionType type) async {
-    PostCategoryApi()
-        .createCategory(
-          name: category,
-          type: type == TransactionType.income ? "income" : "expense",
-          description: "",
-          icon: "",
-        )
-        .then((value) {
-          if (type == TransactionType.income) {
-            setState(() {
-              _customIncomeCategories.add(category);
-            });
-          } else {
-            setState(() {
-              _customExpenseCategories.add(category);
-            });
-          }
-        });
+    // TODO: Add category using new API structure
+    if (type == TransactionType.income) {
+      setState(() {
+        _customIncomeCategories.add(category);
+      });
+    } else {
+      setState(() {
+        _customExpenseCategories.add(category);
+      });
+    }
   }
 
   @override
@@ -201,6 +179,57 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         });
                       },
                     ),
+                  ),
+                ),
+                const SizedBox(height: 24),
+
+                const Text(
+                  'Account',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 8),
+                Card(
+                  child: Consumer<AuthProvider>(
+                    builder: (context, authProvider, child) {
+                      return ListTile(
+                        leading: const Icon(Icons.logout, color: Colors.red),
+                        title: const Text('Logout'),
+                        subtitle: const Text('Sign out of your account'),
+                        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                        onTap: () async {
+                          final shouldLogout = await showDialog<bool>(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              title: const Text('Logout'),
+                              content: const Text(
+                                  'Are you sure you want to logout?'),
+                              actions: [
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.of(context).pop(false),
+                                  child: const Text('Cancel'),
+                                ),
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.of(context).pop(true),
+                                  style: TextButton.styleFrom(
+                                      foregroundColor: Colors.red),
+                                  child: const Text('Logout'),
+                                ),
+                              ],
+                            ),
+                          );
+
+                          if (shouldLogout == true) {
+                            await authProvider.logout();
+                            if (context.mounted) {
+                              Navigator.of(context)
+                                  .pushReplacementNamed('/login');
+                            }
+                          }
+                        },
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(height: 24),

@@ -85,11 +85,30 @@ class TokenService {
     return isAuthenticated;
   }
 
-  /// Handle login with credentials (placeholder for future implementation)
+  /// Handle login with credentials
   Future<String?> login(String email, String password) async {
-    // TODO: This will call ApiService.authenticate() when login UI is ready
-    // For now, return null to indicate not implemented
-    return null;
+    try {
+      // TODO: Replace with actual API call when backend is ready
+      // For now, simulate authentication with mock credentials
+      if (_isValidCredentials(email, password)) {
+        // Generate a mock token (in real app, this comes from API)
+        const mockToken = 'mock_jwt_token_for_development';
+        await setToken(mockToken);
+        return mockToken;
+      }
+      return null;
+    } catch (e) {
+      print('Login error: $e');
+      return null;
+    }
+  }
+
+  /// Validate credentials (mock implementation)
+  bool _isValidCredentials(String email, String password) {
+    // For development/demo purposes, accept these credentials
+    // In production, this validation happens on the server
+    return (email == 'dev@example.com' && password == 'dev123') ||
+           (email == 'user@example.com' && password == 'password');
   }
 
   /// Handle logout

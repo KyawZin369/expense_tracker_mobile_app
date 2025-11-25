@@ -80,7 +80,7 @@ class ConnectionPoolClient extends http.BaseClient {
       'maxConnectionsPerHost': _httpClient?.maxConnectionsPerHost ?? 'unknown',
       'connectionTimeout':
           _httpClient?.connectionTimeout?.inSeconds ?? 'unknown',
-      'idleTimeout': _httpClient?.idleTimeout?.inSeconds ?? 'unknown',
+      'idleTimeout': _httpClient?.idleTimeout.inSeconds ?? 'unknown',
       'autoUncompress': _httpClient?.autoUncompress ?? 'unknown',
     };
   }

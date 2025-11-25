@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../core/constants/app_constants.dart';
 import 'custom_dropdown.dart';
 
 enum FormInputType { text, email, password, number, phone, multiline, currency }

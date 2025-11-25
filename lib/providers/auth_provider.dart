@@ -3,16 +3,21 @@ import '../services/token_service.dart';
 
 class AuthProvider extends ChangeNotifier {
   final TokenService _tokenService = TokenService();
+  bool _isInitialized = false;
+
+  /// Check if auth provider is initialized
+  bool get isInitialized => _isInitialized;
 
   /// Get current authentication status
-  bool get isAuthenticated => _tokenService.isAuthenticated;
+  bool get isAuthenticated => _isInitialized ? _tokenService.isAuthenticated : false;
 
   /// Get current token
   String? get currentToken => _tokenService.currentToken;
 
   /// Initialize auth provider
   Future<void> init() async {
-    await _tokenService.init();
+    // TokenService is already initialized in main(), just sync state
+    _isInitialized = true;
     notifyListeners();
   }
 

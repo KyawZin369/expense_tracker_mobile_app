@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:income_expense_app/screens/transactions_screen.dart';
-import 'package:intl/intl.dart';
 // import 'package:provider/provider.dart';
 // import '../providers/transaction_provider.dart';
 import '../models/transaction.dart';
@@ -314,11 +313,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              'Recent Transactions',
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
+            Flexible(
+              child: Text(
+                'Recent Transactions',
+                style: Theme.of(
+                  context,
+                ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
             TextButton(
               onPressed: () {

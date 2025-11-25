@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/transaction.dart';
 import 'form_input.dart';
-import '../api/get/get_category.dart';
-import '../api/post/post_category.dart';
 import '../services/api_service.dart';
 
 class CategoryManager extends StatefulWidget {
@@ -56,53 +54,18 @@ class _CategoryManagerState extends State<CategoryManager> {
     });
 
     try {
-      final response = await PostCategoryApi().createCategory(
-        name: categoryName,
-        type: widget.type == TransactionType.income ? 'income' : 'expense',
-        description: '', // Optional description
-        icon: '', // Optional icon
+      // TODO: Implement category creation with new API structure
+      // For now, just add locally
+      widget.onAddCategory(categoryName);
+      _categoryController.clear();
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Category "$categoryName" added successfully'),
+          backgroundColor: Theme.of(context).primaryColor,
+          duration: const Duration(seconds: 2),
+        ),
       );
-
-      // Check if API response indicates success
-      if (response['status'] == 'success') {
-        // Success - add category and show success message
-        widget.onAddCategory(categoryName);
-        _categoryController.clear();
-
-        // Extract message from API response
-        String successMessage =
-            response['message'] ?? 'Category created successfully';
-
-        // Optionally, you can also show category details from the data field
-        String? categoryId = response['data']?['id']?.toString();
-        if (categoryId != null) {
-          successMessage += ' (ID: $categoryId)';
-        }
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(successMessage),
-            backgroundColor: Theme.of(context).primaryColor,
-            duration: const Duration(seconds: 3),
-            action: SnackBarAction(
-              label: 'View',
-              textColor: Colors.white,
-              onPressed: () {
-                // Could show category details if needed
-                print('Category data: ${response['data']}');
-              },
-            ),
-          ),
-        );
-
-        // Refresh the categories list from API
-        _refreshCategories();
-      } else {
-        // API returned error status
-        String errorMessage =
-            response['message'] ?? 'Failed to create category';
-        throw ApiException(errorMessage);
-      }
     } catch (e) {
       // API call failed - show error message
       String errorMessage = 'Failed to add category';
@@ -141,56 +104,6 @@ class _CategoryManagerState extends State<CategoryManager> {
     }
   }
 
-  Future<void> _refreshCategories() async {
-    try {
-      final incomeCategories = await GetCategoryApi().getAllCategories(
-        "income",
-      );
-      final expenseCategories = await GetCategoryApi().getAllCategories(
-        "expense",
-      );
-
-      setState(() {
-        _customIncomeCategories = incomeCategories
-            .map((e) => e['name'] as String)
-            .toList();
-        _customExpenseCategories = expenseCategories
-            .map((e) => e['name'] as String)
-            .toList();
-      });
-    } catch (e) {
-      // Handle refresh error with user notification
-      String errorMessage = 'Failed to load categories';
-
-      if (e is ApiException) {
-        errorMessage = e.message;
-      } else if (e.toString().contains('Failed to get categories:')) {
-        errorMessage = e.toString().replaceFirst(
-          'Failed to get categories: ',
-          '',
-        );
-      }
-
-      // Show error message to user
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(errorMessage),
-            backgroundColor: Theme.of(context).colorScheme.error,
-            duration: const Duration(seconds: 2),
-            action: SnackBarAction(
-              label: 'Retry',
-              textColor: Colors.white,
-              onPressed: () => _refreshCategories(),
-            ),
-          ),
-        );
-      }
-
-      print('Failed to refresh categories: $e');
-    }
-  }
-
   @override
   void initState() {
     super.initState();
@@ -198,58 +111,13 @@ class _CategoryManagerState extends State<CategoryManager> {
   }
 
   Future<void> _loadInitialCategories() async {
-    try {
-      final incomeCategories = await GetCategoryApi().getAllCategories(
-        "income",
-      );
-      final expenseCategories = await GetCategoryApi().getAllCategories(
-        "expense",
-      );
-
-      if (mounted) {
-        setState(() {
-          _customIncomeCategories = incomeCategories
-              .map((e) => e['name'] as String)
-              .toList();
-          _customExpenseCategories = expenseCategories
-              .map((e) => e['name'] as String)
-              .toList();
-        });
-      }
-    } catch (e) {
-      // Handle initial load error
-      String errorMessage = 'Failed to load initial categories';
-
-      if (e is ApiException) {
-        errorMessage = e.message;
-      } else if (e.toString().contains('Failed to get categories:')) {
-        errorMessage = e.toString().replaceFirst(
-          'Failed to get categories: ',
-          '',
-        );
-      }
-
-      print('Failed to load initial categories: $e');
-
-      // Show error message to user after a short delay to ensure widget is mounted
-      if (mounted) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(errorMessage),
-                backgroundColor: Theme.of(context).colorScheme.error,
-                duration: const Duration(seconds: 3),
-                action: SnackBarAction(
-                  label: 'Retry',
-                  textColor: Colors.white,
-                  onPressed: () => _loadInitialCategories(),
-                ),
-              ),
-            );
-          }
-        });
-      }
+    // TODO: Load categories from new API structure
+    // For now, use empty lists - categories will be managed locally
+    if (mounted) {
+      setState(() {
+        _customIncomeCategories = [];
+        _customExpenseCategories = [];
+      });
     }
   }
 

@@ -136,8 +136,9 @@ class ApiService {
       final queryParams = <String, String>{};
       if (type != null) queryParams['type'] = type;
       if (category != null) queryParams['category'] = category;
-      if (startDate != null)
+      if (startDate != null) {
         queryParams['start_date'] = startDate.toIso8601String();
+      }
       if (endDate != null) queryParams['end_date'] = endDate.toIso8601String();
       if (limit != null) queryParams['limit'] = limit.toString();
 
@@ -260,8 +261,9 @@ class ApiService {
 
     return await _cache.getOrSet<Map<String, dynamic>>(cacheKey, () async {
       final queryParams = <String, String>{};
-      if (startDate != null)
+      if (startDate != null) {
         queryParams['start_date'] = startDate.toIso8601String();
+      }
       if (endDate != null) queryParams['end_date'] = endDate.toIso8601String();
 
       final uri = Uri(
